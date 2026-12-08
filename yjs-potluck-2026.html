@@ -69,35 +69,6 @@
   .divider{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px auto 16px;max-width:420px}
   .divider:before,.divider:after{content:"";height:2px;flex:1;background:var(--green);opacity:.75;border-radius:2px}
   .divider span{color:var(--red);font-size:20px;line-height:1}
-  .hero p{margin:0 auto;max-width:620px;font-size:16.5px;line-height:1.55;color:var(--muted)}
-  .hero p strong{color:var(--ink)}
-  .venue{margin:6px auto 0}
-  .venue .addr{font-size:clamp(21px,3.6vw,28px);font-weight:900;color:var(--pine);line-height:1.2}
-  .venue .addr a{color:inherit;text-decoration:none;border-bottom:2px dotted var(--gold)}
-  .venue .host{font-family:"Libre Baskerville",Georgia,serif;font-style:italic;color:var(--green2);font-size:16.5px;margin-top:4px}
-  @media (prefers-color-scheme: dark){ .venue .addr{color:var(--ink)} .venue .host{color:var(--green2)} }
-  .when{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1.5px solid var(--line)}
-  .when .date-script{font-family:"Great Vibes",cursive;font-size:clamp(38px,6vw,52px);color:var(--red);line-height:1}
-  .when .time{font-weight:900;font-size:26px;color:var(--red);letter-spacing:.02em}
-  .when .cal{font-size:26px}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:center}
-  .meta-chip{background:var(--surface);border:1px solid var(--line);padding:9px 13px;border-radius:999px;font-size:14px;font-weight:700;display:inline-flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none}
-  a.meta-chip:hover{border-color:var(--gold)}
-  .meta-chip b{color:var(--red)}
-  .activities{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-  .activity{background:#fffbeb;border:1.5px dashed #d97706;border-radius:999px;padding:10px 16px 10px 12px;display:inline-flex;align-items:center;gap:10px;text-align:left}
-  @media (prefers-color-scheme: dark){ .activity{background:#2c2416;border-color:#92600a} }
-  .activity .ic{font-size:22px;line-height:1}
-  .activity strong{display:block;font-family:"Libre Baskerville",Georgia,serif;font-size:15px;line-height:1.1;color:var(--pine)}
-  .activity span{display:block;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.2}
-  @media (prefers-color-scheme: dark){ .activity strong{color:var(--ink)} }
-  .ribbon{margin:20px auto 2px;background:var(--red);color:#fff;font-family:"Great Vibes",cursive;font-size:34px;line-height:1;padding:12px 28px 10px;border-radius:6px;display:inline-block;box-shadow:0 8px 18px rgba(185,28,28,.25);position:relative}
-  .ribbon:before,.ribbon:after{content:"";position:absolute;top:50%;border:10px solid transparent}
-  .ribbon:before{left:-16px;border-right-color:var(--red-dark);transform:translateY(-50%)}
-  .ribbon:after{right:-16px;border-left-color:var(--red-dark);transform:translateY(-50%)}
-  @media (prefers-color-scheme: dark){ .ribbon{background:#991b1b} .ribbon:before{border-right-color:#7f1d1d} .ribbon:after{border-left-color:#7f1d1d} }
-  .snow{color:var(--gold);opacity:.9}
-
   .details{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;margin:16px 0 0}
   .detail-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
   .detail-card h3{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:900}
@@ -196,9 +167,6 @@
     .hero{padding:0 18px 22px;border-radius:18px}
     .garland{margin:0 -18px;height:44px}
     .lights{gap:12px}
-    .ribbon{font-size:30px;padding:10px 20px 8px}
-    .activities{flex-direction:column;align-items:stretch}
-    .activity{justify-content:flex-start}
     .stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
     .stat{padding:12px} .stat strong{font-size:22px} .stat span{font-size:11px}
     .row{grid-template-columns:40px 1fr;gap:12px}
@@ -232,35 +200,6 @@
         <span class="line3">Get-Together</span>
       </h1>
       <div class="divider" aria-hidden="true"><span>♥</span></div>
-
-      <div class="venue">
-        <div style="font-size:26px;line-height:1" aria-hidden="true">📍</div>
-        <div class="addr"><a href="https://www.google.com/maps/search/?api=1&query=17704+Radcliffe+Ct+Tinley+Park+IL+60487" target="_blank" rel="noopener">17704 Radcliffe Ct<br>Tinley Park, 60487</a></div>
-        <div class="host">Residence of Ajie and Jibu Mammarapallil</div>
-      </div>
-
-      <div class="when">
-        <span class="cal" aria-hidden="true">📅</span>
-        <span class="date-script">Dec 24th</span>
-        <span class="time">5 PM</span>
-        <span style="font-weight:800;color:var(--muted);font-size:14px">Thu, Dec 24, 2026</span>
-      </div>
-
-      <div class="activities" aria-label="Evening highlights from the flyer">
-        <span class="activity"><span class="ic" aria-hidden="true">🍲</span><span><strong>Bring Potluck</strong><span>Sign up for a dish below</span></span></span>
-        <span class="activity"><span class="ic" aria-hidden="true">🎄</span><span><strong>Fun Christmas</strong><span>Festive evening together</span></span></span>
-        <span class="activity"><span class="ic" aria-hidden="true">🐘</span><span><strong>White Elephant Game</strong><span>Bring a wrapped gift to play</span></span></span>
-      </div>
-
-      <p style="margin-top:18px">Fresh potluck list for 2026 — same dishes and counts as last year, with all names cleared. <strong>Pick a dish below and sign up</strong> so everyone can see what's covered. <span class="snow" aria-hidden="true">❄ ✦ ❄</span></p>
-
-      <div class="hero-meta">
-        <span class="meta-chip">📅 &nbsp;<b>Thu, Dec 24, 2026 · 5 PM</b></span>
-        <a class="meta-chip" href="https://www.google.com/maps/search/?api=1&query=17704+Radcliffe+Ct+Tinley+Park+IL+60487" target="_blank" rel="noopener">📍 &nbsp;Tinley Park — Get directions →</a>
-        <span class="meta-chip">🍽️ &nbsp;17 dishes &amp; supplies</span>
-      </div>
-
-      <div><span class="ribbon">Bring Fam ♡</span></div>
     </div>
   </header>
 
