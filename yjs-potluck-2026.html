@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Christmas Eve YJS Get-Together — Potluck 2026 — Dec 24, 5 PM · Tinley Park</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fdf6e3; --bg2:#fffaf0; --surface:#fffdf7; --surface2:#fef6dd; --ink:#2b2118; --muted:#7a6a58;
+    --line:#e8dcc3; --green:#17402e; --green2:#1f5c40; --pine:#143626; --red:#b91c1c; --red2:#c1272d; --red-dark:#8b1512;
+    --gold:#c9a227; --gold-light:#e8c874; --gold-bg:#fef3c7; --chip:#eef4ef; --open-bg:#fffbeb; --open-line:#d97706;
+    --cream:#fff8e6; --shadow:0 12px 32px rgba(94,62,18,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171310; --bg2:#1e1a16; --surface:#241f1a; --surface2:#2c2620; --ink:#f7ecd6; --muted:#c2b096;
+      --line:#453a2e; --green:#8fd0ab; --green2:#a7d8bc; --pine:#a7d8bc; --red:#ff9a9a; --red2:#ffb3b3; --red-dark:#ff9a9a;
+      --gold:#e6c87a; --gold-light:#e6c87a; --gold-bg:#3a3118; --chip:#24352b; --open-bg:#2c2612; --open-line:#d97706;
+      --cream:#241f1a; --shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);background-image:radial-gradient(circle at 12% 8%,rgba(201,162,39,.10) 0 2px,transparent 3px),radial-gradient(circle at 88% 22%,rgba(185,28,28,.06) 0 2px,transparent 3px),radial-gradient(circle at 78% 68%,rgba(201,162,39,.08) 0 2px,transparent 3px);color:var(--ink);font-family:"Nunito Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+  a{color:var(--green2)}
+  button,input,select{font:inherit}
+  button,[role="button"]{min-height:44px}
+
+  .wrap{max-width:980px;margin:0 auto;padding:20px 18px 48px}
+  /* Header — flyer theme: warm cream, pine garland, string lights, red script, gold snowflakes */
+  .hero{background:var(--cream);color:var(--ink);border:1.5px solid var(--line);border-radius:24px;padding:0 24px 26px;position:relative;overflow:hidden;box-shadow:var(--shadow);text-align:center}
+  .garland{height:52px;margin:0 -24px;position:relative;background:linear-gradient(180deg,#17402e 0%,#1f5c40 78%,transparent 79%);overflow:hidden}
+  .garland:before{content:"❄  ✦  ❄  ✦  ❄  ✦  ❄  ✦  ❄";position:absolute;inset:4px 0 auto;color:rgba(255,255,255,.28);font-size:13px;letter-spacing:18px;white-space:nowrap;overflow:hidden}
+  .lights{display:flex;justify-content:center;gap:18px;padding-top:22px;flex-wrap:wrap}
+  .lights i{width:11px;height:11px;border-radius:50%;display:block;box-shadow:0 0 12px 3px rgba(232,200,116,.75)}
+  .lights i:nth-child(3n+1){background:#fde68a}.lights i:nth-child(3n+2){background:#fca5a5}.lights i:nth-child(3n){background:#fbbf24}
+  @media (prefers-color-scheme: dark){ .garland{background:linear-gradient(180deg,#0f2a1e 0%,#17402e 78%,transparent 79%)} }
+  .hero-inner{position:relative;z-index:1;max-width:720px;margin:0 auto}
+  .eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:var(--green);margin-top:16px}
+  .eyebrow .dot{width:28px;height:2px;background:var(--gold);display:inline-block}
+  .eyebrow .pill{letter-spacing:0;text-transform:none;font-size:12.5px;background:var(--red);color:#fff;padding:6px 11px;border-radius:999px;font-weight:800}
+  @media (prefers-color-scheme: dark){ .eyebrow{color:var(--green2)} .eyebrow .pill{background:#7f1d1d;color:#fff} }
+  .script{font-family:"Great Vibes",cursive;font-weight:400;line-height:.95}
+  h1{margin:8px 0 2px;font-weight:400}
+  h1 .line1{display:block;font-family:"Great Vibes",cursive;font-size:clamp(52px,9vw,84px);color:var(--red);line-height:.9}
+  h1 .line2{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0}
+  h1 .line2 .burst{color:var(--gold);font-size:22px;letter-spacing:2px}
+  h1 .yjs{font-family:"Nunito Sans",sans-serif;font-weight:900;font-size:clamp(38px,7vw,58px);letter-spacing:.06em;color:var(--pine);line-height:1}
+  h1 .line3{display:block;font-family:"Great Vibes",cursive;font-size:clamp(44px,8vw,68px);color:var(--red);line-height:1}
+  .divider{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px auto 16px;max-width:420px}
+  .divider:before,.divider:after{content:"";height:2px;flex:1;background:var(--green);opacity:.75;border-radius:2px}
+  .divider span{color:var(--red);font-size:20px;line-height:1}
+  .hero p{margin:0 auto;max-width:620px;font-size:16.5px;line-height:1.55;color:var(--muted)}
+  .hero p strong{color:var(--ink)}
+  .venue{margin:6px auto 0}
+  .venue .addr{font-size:clamp(21px,3.6vw,28px);font-weight:900;color:var(--pine);line-height:1.2}
+  .venue .addr a{color:inherit;text-decoration:none;border-bottom:2px dotted var(--gold)}
+  .venue .host{font-family:"Libre Baskerville",Georgia,serif;font-style:italic;color:var(--green2);font-size:16.5px;margin-top:4px}
+  @media (prefers-color-scheme: dark){ .venue .addr{color:var(--ink)} .venue .host{color:var(--green2)} }
+  .when{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1.5px solid var(--line)}
+  .when .date-script{font-family:"Great Vibes",cursive;font-size:clamp(38px,6vw,52px);color:var(--red);line-height:1}
+  .when .time{font-weight:900;font-size:26px;color:var(--red);letter-spacing:.02em}
+  .when .cal{font-size:26px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:center}
+  .meta-chip{background:var(--surface);border:1px solid var(--line);padding:9px 13px;border-radius:999px;font-size:14px;font-weight:700;display:inline-flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none}
+  a.meta-chip:hover{border-color:var(--gold)}
+  .meta-chip b{color:var(--red)}
+  .activities{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+  .activity{background:#fffbeb;border:1.5px dashed #d97706;border-radius:999px;padding:10px 16px 10px 12px;display:inline-flex;align-items:center;gap:10px;text-align:left}
+  @media (prefers-color-scheme: dark){ .activity{background:#2c2416;border-color:#92600a} }
+  .activity .ic{font-size:22px;line-height:1}
+  .activity strong{display:block;font-family:"Libre Baskerville",Georgia,serif;font-size:15px;line-height:1.1;color:var(--pine)}
+  .activity span{display:block;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.2}
+  @media (prefers-color-scheme: dark){ .activity strong{color:var(--ink)} }
+  .ribbon{margin:20px auto 2px;background:var(--red);color:#fff;font-family:"Great Vibes",cursive;font-size:34px;line-height:1;padding:12px 28px 10px;border-radius:6px;display:inline-block;box-shadow:0 8px 18px rgba(185,28,28,.25);position:relative}
+  .ribbon:before,.ribbon:after{content:"";position:absolute;top:50%;border:10px solid transparent}
+  .ribbon:before{left:-16px;border-right-color:var(--red-dark);transform:translateY(-50%)}
+  .ribbon:after{right:-16px;border-left-color:var(--red-dark);transform:translateY(-50%)}
+  @media (prefers-color-scheme: dark){ .ribbon{background:#991b1b} .ribbon:before{border-right-color:#7f1d1d} .ribbon:after{border-left-color:#7f1d1d} }
+  .snow{color:var(--gold);opacity:.9}
+
+  .details{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;margin:16px 0 0}
+  .detail-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .detail-card h3{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:900}
+  .detail-card p{margin:0;font-size:15px;line-height:1.5}
+  .detail-card p strong{font-size:16px}
+  .detail-card a{font-weight:800}
+  .detail-card .sub{color:var(--muted);font-size:14px}
+  @media (max-width:720px){ .details{grid-template-columns:1fr} }
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 16px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .stat strong{font-size:28px;line-height:1;display:block;font-family:"Libre Baskerville",serif}
+  .stat span{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .stat.highlight{border-color:var(--open-line);background:var(--open-bg)}
+  .stat.highlight strong{color:#b45309}
+  @media (prefers-color-scheme: dark){ .stat.highlight strong{color:var(--gold)} }
+
+  /* Controls */
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}
+  .search{flex:1;min-width:210px;position:relative}
+  .search input{width:100%;height:48px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 16px 0 42px;outline:none}
+  .search input:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(31,92,64,.15)}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filter{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer}
+  .filter.active{background:#17402e;color:#fff;border-color:#17402e}
+  @media (prefers-color-scheme: dark){ .filter.active{background:#2a5a40;color:#fff} }
+
+  /* List */
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:22px 0 10px}
+  .section-head h2{font-family:"Libre Baskerville",serif;font-size:22px;margin:0}
+  .section-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .row{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+  .num{width:44px;height:44px;border-radius:12px;background:var(--chip);color:var(--green);display:grid;place-items:center;font-weight:900;font-size:15px;flex-shrink:0}
+  @media (prefers-color-scheme: dark){ .num{color:var(--green2)} }
+  .dish{font-weight:900;font-size:16.5px;line-height:1.25}
+  .dish small{display:block;font-weight:700;color:var(--muted);font-size:13px;margin-top:2px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+  .tag{font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:900;padding:4px 7px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+  .tag.nonveg{color:var(--red);border-color:#f3cbd1;background:#fff1f2}
+  .tag.veg{color:var(--green2);background:#ecfdf5;border-color:#a7f3d0}
+  .tag.kids{color:#92400e;background:#fffbeb;border-color:#fde68a}
+  @media (prefers-color-scheme: dark){
+    .tag.nonveg{background:#3a1e24;border-color:#5c2a33} .tag.veg{background:#173327;border-color:#2a5a40} .tag.kids{background:#332a12;border-color:#5c4a1a}
+  }
+  .right{text-align:right;min-width:150px}
+  .serves{font-weight:900;font-size:15px;white-space:nowrap}
+  .serves span{display:block;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .who{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:6px;font-weight:800;font-size:14px}
+  .avatar{width:28px;height:28px;border-radius:50%;background:#17402e;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900;flex-shrink:0}
+  .avatar.alt{background:var(--red)}
+  .avatar.alt2{background:#7c5a12}
+
+  .row.open{border:2px dashed var(--open-line);background:var(--open-bg)}
+  .row.open .num{background:var(--gold);color:#422006}
+  .open-badge{background:var(--gold);color:#422006;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px;display:inline-block}
+
+  /* Signup */
+  .signup{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .signup-head{background:#b91c1c;color:#fff;padding:20px 22px;background-image:linear-gradient(90deg,#8b1512,#b91c1c 45%,#8b1512)}
+  @media (prefers-color-scheme: dark){ .signup-head{background:#5c1a1a;background-image:none} }
+  .signup-head h2{font-family:"Libre Baskerville",serif;margin:0;font-size:24px}
+  .signup-head h2 .script-inline{font-family:"Great Vibes",cursive;font-weight:400;font-size:30px}
+  .signup-head p{margin:6px 0 0;opacity:.92;font-size:15px;max-width:640px}
+  .signup-body{padding:20px 22px 22px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field label{display:block;font-size:13px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .field input,.field select{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;outline:none}
+  .field input:focus,.field select:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(31,92,64,.14);background:var(--surface)}
+  .field.full{grid-column:1/-1}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .btn{border:0;border-radius:999px;padding:0 18px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:15px}
+  .btn-primary{background:#17402e;color:#fff}
+  .btn-primary:hover{background:#1f5c40}
+  .btn-secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+  .btn-whatsapp{background:#128c4a;color:#fff}
+  .hint{font-size:13.5px;color:var(--muted);margin-top:12px;line-height:1.55}
+  .claimed{display:none;margin-top:16px;border:1px solid #a7f3d0;background:#ecfdf5;border-radius:14px;padding:14px 16px}
+  @media (prefers-color-scheme: dark){ .claimed{background:#173327;border-color:#2a5a40} }
+  .claimed.show{display:block}
+  .claimed strong{color:var(--green)}
+  .claimed pre{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;margin:10px 0}
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:18px;background:#111827;color:#fff;padding:12px 16px;border-radius:999px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .note{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .note-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .note-card h3{margin:0 0 6px;font-size:15px}
+  .note-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.6}
+  footer strong{color:var(--ink)}
+
+  @media (max-width:640px){
+    .wrap{padding:14px 12px 36px}
+    .hero{padding:0 18px 22px;border-radius:18px}
+    .garland{margin:0 -18px;height:44px}
+    .lights{gap:12px}
+    .ribbon{font-size:30px;padding:10px 20px 8px}
+    .activities{flex-direction:column;align-items:stretch}
+    .activity{justify-content:flex-start}
+    .stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .stat{padding:12px} .stat strong{font-size:22px} .stat span{font-size:11px}
+    .row{grid-template-columns:40px 1fr;gap:12px}
+    .num{width:40px;height:40px}
+    .right{grid-column:2;text-align:left;min-width:0;border-top:1px dashed var(--line);padding-top:10px}
+    .who{justify-content:flex-start}
+    .serves span{display:inline;text-transform:none;letter-spacing:0}
+    .form-grid,.note{grid-template-columns:1fr}
+    .controls{flex-direction:column;align-items:stretch}
+    .filters{overflow-x:auto;padding-bottom:2px}
+    .filter{white-space:nowrap}
+  }
+  @media print{
+    body{background:#fff} .controls,.signup .actions,.toast{display:none!important}
+    .hero{box-shadow:none} .row,.stat,.signup{box-shadow:none;break-inside:avoid}
+    .wrap{max-width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="garland" aria-hidden="true"></div>
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hero-inner">
+      <div class="eyebrow"><span class="dot"></span> St Thomas Mar Thoma Church &nbsp;•&nbsp; Yuvajanasakhyam <span class="pill">✦ Potluck 2026</span></div>
+      <h1>
+        <span class="line1">Christmas Eve</span>
+        <span class="line2"><span class="burst" aria-hidden="true">≫</span><span class="yjs">YJS</span><span class="burst" aria-hidden="true">≪</span></span>
+        <span class="line3">Get-Together</span>
+      </h1>
+      <div class="divider" aria-hidden="true"><span>♥</span></div>
+
+      <div class="venue">
+        <div style="font-size:26px;line-height:1" aria-hidden="true">📍</div>
+        <div class="addr"><a href="https://www.google.com/maps/search/?api=1&query=17704+Radcliffe+Ct+Tinley+Park+IL+60487" target="_blank" rel="noopener">17704 Radcliffe Ct<br>Tinley Park, 60487</a></div>
+        <div class="host">Residence of Ajie and Jibu Mammarapallil</div>
+      </div>
+
+      <div class="when">
+        <span class="cal" aria-hidden="true">📅</span>
+        <span class="date-script">Dec 24th</span>
+        <span class="time">5 PM</span>
+        <span style="font-weight:800;color:var(--muted);font-size:14px">Thu, Dec 24, 2026</span>
+      </div>
+
+      <div class="activities" aria-label="Evening highlights from the flyer">
+        <span class="activity"><span class="ic" aria-hidden="true">🍲</span><span><strong>Bring Potluck</strong><span>Sign up for a dish below</span></span></span>
+        <span class="activity"><span class="ic" aria-hidden="true">🎄</span><span><strong>Fun Christmas</strong><span>Festive evening together</span></span></span>
+        <span class="activity"><span class="ic" aria-hidden="true">🐘</span><span><strong>White Elephant Game</strong><span>Bring a wrapped gift to play</span></span></span>
+      </div>
+
+      <p style="margin-top:18px">Fresh potluck list for 2026 — same dishes and counts as last year, with all names cleared. <strong>Pick a dish below and sign up</strong> so everyone can see what's covered. <span class="snow" aria-hidden="true">❄ ✦ ❄</span></p>
+
+      <div class="hero-meta">
+        <span class="meta-chip">📅 &nbsp;<b>Thu, Dec 24, 2026 · 5 PM</b></span>
+        <a class="meta-chip" href="https://www.google.com/maps/search/?api=1&query=17704+Radcliffe+Ct+Tinley+Park+IL+60487" target="_blank" rel="noopener">📍 &nbsp;Tinley Park — Get directions →</a>
+        <span class="meta-chip">🍽️ &nbsp;17 dishes &amp; supplies</span>
+      </div>
+
+      <div><span class="ribbon">Bring Fam ♡</span></div>
+    </div>
+  </header>
+
+  <div class="details" aria-label="Event details">
+    <div class="detail-card">
+      <h3>📍 Where</h3>
+      <p><strong>17704 Radcliffe Ct, Tinley Park, IL 60487</strong><br><span class="sub">Residence of Ajie and Jibu Mammarapallil</span><br><a href="https://www.google.com/maps/search/?api=1&query=17704+Radcliffe+Ct+Tinley+Park+IL+60487" target="_blank" rel="noopener">Open in Google Maps →</a></p>
+    </div>
+    <div class="detail-card">
+      <h3>🕔 When</h3>
+      <p><strong>Thursday, Dec 24th at 5 PM</strong><br><span class="sub">Christmas Eve Get-Together — YJS, St Thomas Mar Thoma Church</span></p>
+    </div>
+    <div class="detail-card">
+      <h3>🎁 On the night</h3>
+      <p><strong>Bring Potluck · Fun Christmas</strong><br><span class="sub">Plus the White Elephant Game — and Bring Fam ♡</span></p>
+    </div>
+  </div>
+
+  <div class="stats" aria-label="Summary">
+    <div class="stat"><strong id="statCovered">0</strong><span>Dishes claimed</span></div>
+    <div class="stat"><strong>35</strong><span>Places set for</span></div>
+    <div class="stat highlight"><strong id="statOpen">17</strong><span>Open slots left</span></div>
+  </div>
+
+  <div class="controls">
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Search a dish…" aria-label="Search dishes">
+    </div>
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="appetizer">Appetizers</button>
+      <button class="filter" data-filter="main">Mains</button>
+      <button class="filter" data-filter="dessert">Desserts &amp; Drinks</button>
+      <button class="filter" data-filter="supplies">Supplies</button>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <h2>🍲 Bring Potluck — List for Dec 24th, 5 PM</h2>
+      <p>At Ajie &amp; Jibu's in Tinley Park. Fresh list — all names cleared. Same dishes and quantities as 2025, now open for sign-up.</p>
+    </div>
+    <p id="countLabel" style="font-weight:800;color:var(--muted)">17 items</p>
+  </div>
+
+  <div class="list" id="list">
+    <!-- Rows rendered by script from the 2025 list -->
+  </div>
+
+  <section class="signup" id="signup">
+    <div class="signup-head">
+      <h2>Sign up for a dish — <span class="script-inline">Bring Potluck</span></h2>
+      <p>Christmas Eve, Dec 24th at 5 PM · 17704 Radcliffe Ct, Tinley Park — residence of Ajie and Jibu Mammarapallil. All slots are open. Pick a dish, add your name, then copy the message into the YJS group chat. Tap any dish above to select it here.</p>
+    </div>
+    <div class="signup-body">
+      <form id="claimForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="nameInput">Your name(s)</label>
+            <input id="nameInput" type="text" placeholder="e.g. Alex &amp; Priya" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="servesInput">Serves / Quantity — for extra slot only</label>
+            <select id="servesInput">
+              <option value="15 people">15 people</option>
+              <option value="20 people" selected>20 people</option>
+              <option value="25 people">25 people</option>
+              <option value="10–15 kids">10–15 kids</option>
+              <option value="1–3 plates / bags">1–3 plates / bags</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="dishSelect">Choose a dish</label>
+            <select id="dishSelect" required></select>
+          </div>
+          <div class="field full" id="customDishField" style="display:none">
+            <label for="dishInput">What will you bring? — extra slot</label>
+            <input id="dishInput" type="text" placeholder="e.g. Chicken 65, Cutlets, Salad, Cake…">
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Claim this dish →</button>
+          <button type="button" class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+        <p class="hint">This page is a static share page — it doesn't save to a server. Claiming fills the dish on this screen and creates a ready-to-send message for the group. Post that message so everyone sees the dish is taken.</p>
+      </form>
+
+      <div class="claimed" id="claimedBox" aria-live="polite">
+        <strong>✓ Dish claimed on this screen</strong>
+        <pre id="claimText"></pre>
+        <div class="actions" style="margin-top:0">
+          <button class="btn btn-primary" id="copyBtn" type="button">Copy message</button>
+          <a class="btn btn-whatsapp" id="waBtn" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+          <button class="btn btn-secondary" id="undoBtn" type="button">Undo claim</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <div class="note-card">
+      <h3>🎄 Fun Christmas + White Elephant Game</h3>
+      <p>Along with the potluck, there's a White Elephant Game on the night — bring a wrapped gift if you'd like to play. And as the flyer says: <strong>Bring Fam ♡</strong> — families are welcome.</p>
+    </div>
+    <div class="note-card">
+      <h3>Quantities &amp; swaps</h3>
+      <p>Counts are the same as last year — appetizers for 20, mains for 15–25, drinks for 30, and plates &amp; cutlery for 35. If you can't bring your dish anymore, let the YJS group know early so someone else can cover it.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div style="font-family:'Great Vibes',cursive;font-size:30px;color:var(--red);line-height:1.1">Christmas Eve YJS Get-Together</div>
+    <strong>YJS Potluck 2026</strong> • Thursday, December 24, 2026 at 5 PM • Christmas Eve<br>
+    📍 17704 Radcliffe Ct, Tinley Park, 60487 — Residence of Ajie and Jibu Mammarapallil<br>
+    Bring Potluck • Fun Christmas • White Elephant Game • Bring Fam ♡<br>
+    <span style="font-size:12.5px">Fresh list based on POTLUCK LIST 2025 DEC 24TH — same dishes and counts, all slots open for sign-up.</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast">Copied — paste it in the YJS group chat</div>
+
+<script>
+var ITEMS = [
+  {n:1, dish:"Appetizer Non Veg 1", serves:"20 people", who:"", cat:"appetizer", tags:["Non-Veg"]},
+  {n:2, dish:"Appetizer Non Veg 2", serves:"20 people", who:"", cat:"appetizer", tags:["Non-Veg"]},
+  {n:3, dish:"Appetizer Veg / Egg", serves:"20 people", who:"", cat:"appetizer", tags:["Veg / Egg"]},
+  {n:4, dish:"Chips and Sauce", serves:"1–3 bags + sauce", who:"", cat:"appetizer", tags:["Snack"]},
+  {n:5, dish:"Fruit Mix Plate", serves:"1–3 plates", who:"", cat:"appetizer", tags:["Veg","Fresh"]},
+  {n:6, dish:"Pasta", serves:"10–15 kids", who:"", cat:"main", tags:["Kids"]},
+  {n:7, dish:"Non Veg Curry 1", serves:"15 people", who:"", cat:"main", tags:["Non-Veg","Curry"]},
+  {n:8, dish:"Beef Curry", serves:"15 people", who:"", cat:"main", tags:["Non-Veg","Curry"]},
+  {n:9, dish:"Veg Curry 1", serves:"3–4 people", who:"", cat:"main", tags:["Veg","Curry"]},
+  {n:10, dish:"Veg Fried Rice", serves:"25 people", who:"", cat:"main", tags:["Veg","Rice"]},
+  {n:11, dish:"Chapati from Patel", serves:"1 packet", who:"", cat:"main", tags:["Bread"]},
+  {n:12, dish:"Biriyani", serves:"25 people", who:"", cat:"main", tags:["Rice","Main"]},
+  {n:13, dish:"Dessert 1", serves:"25 people", who:"", cat:"dessert", tags:["Sweet"]},
+  {n:14, dish:"Dessert 2", serves:"25 people", who:"", cat:"dessert", tags:["Sweet"]},
+  {n:15, dish:"Drinks / Soda / Water", serves:"30 people", who:"", cat:"dessert", tags:["Drinks"]},
+  {n:16, dish:"Plates / Spoons / Forks / Napkins", serves:"35 people", who:"", cat:"supplies", tags:["Supplies"]}
+];
+var EXTRA = {n:17, dish:"Open Slot — Your Choice", serves:"You decide", cat:"main", tags:["Your Choice"]};
+
+var listEl = document.getElementById('list');
+var claims = {};
+var lastClaimedN = null;
+var activeFilter = 'all';
+var searchTerm = '';
+
+function initials(name){
+  var parts = name.replace('&',' ').split(/\s+/).filter(Boolean);
+  if(parts.length===1) return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0] + (parts[2] ? parts[2][0] : (parts[1] ? parts[1][0] : ''))).toUpperCase();
+}
+function tagClass(t){
+  if(t==='Non-Veg') return 'nonveg';
+  if(t.indexOf('Veg')===0) return 'veg';
+  if(t==='Kids') return 'kids';
+  return '';
+}
+function selectDish(n){
+  var sel = document.getElementById('dishSelect');
+  if(sel) sel.value = String(n);
+  updateCustomField();
+  document.getElementById('signup').scrollIntoView({behavior:'smooth'});
+  document.getElementById('nameInput').focus({preventScroll:true});
+}
+function makeRow(it, isExtra){
+  var claim = claims[it.n];
+  var row = document.createElement('article');
+  row.className = claim ? 'row' : 'row open';
+  row.style.cursor = claim ? 'default' : 'pointer';
+  var alt = it.n % 3 === 0 ? ' alt' : (it.n % 3 === 2 ? ' alt2' : '');
+  var dishLabel = claim && isExtra ? claim.dish : it.dish;
+  var servesLabel = claim ? claim.serves : it.serves;
+  var tagsHtml = it.tags.map(function(t){return '<span class="tag '+tagClass(t)+'">'+escapeHtml(t)+'</span>';}).join('');
+  if(!claim) tagsHtml += '<span class="tag kids">Sign up ↓</span>';
+  var rightHtml;
+  if(claim){
+    rightHtml = '<div class="right"><div class="serves"><span>Serves</span>'+escapeHtml(servesLabel)+'</div>'+
+      '<div class="who"><span class="avatar'+alt+'">'+initials(claim.name)+'</span>'+escapeHtml(claim.name)+'</div></div>';
+  } else {
+    rightHtml = '<div class="right"><div class="serves"><span>Serves</span>'+escapeHtml(servesLabel)+'</div>'+
+      '<div class="who"><span class="open-badge">Open — Sign Up</span></div></div>';
+  }
+  var sub = isExtra && !claim ? '<small style="color:var(--muted);font-weight:700">One extra dish, dessert, or snack — whatever you’d like to bring.</small>' : '';
+  var claimedBadge = claim ? ' <span class="open-badge" style="background:#17402e;color:#fff">Claimed</span>' : '';
+  row.innerHTML =
+    '<div class="num">'+it.n+'</div>'+
+    '<div><div class="dish">'+escapeHtml(dishLabel)+claimedBadge+'</div>'+sub+'<div class="tags">'+tagsHtml+'</div></div>'+
+    rightHtml;
+  if(!claim){
+    row.addEventListener('click', function(){ selectDish(it.n); });
+  }
+  return row;
+}
+function render(){
+  listEl.innerHTML = '';
+  var visible = 0;
+  var all = ITEMS.concat([EXTRA]);
+  all.forEach(function(it){
+    var claim = claims[it.n];
+    var hay = (it.dish+' '+(claim ? claim.name+' '+claim.dish : 'open sign up')+' '+it.serves).toLowerCase();
+    var show = (activeFilter==='all' || it.cat===activeFilter || (it.n===17 && activeFilter==='appetizer')) && (!searchTerm || hay.indexOf(searchTerm)>-1);
+    if(!show) return;
+    visible++;
+    listEl.appendChild(makeRow(it, it.n===17));
+  });
+
+  if(visible===0){
+    listEl.innerHTML = '<div style="background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted);font-weight:700">No dishes match that search.</div>';
+  }
+  document.getElementById('countLabel').textContent = visible + (visible===1 ? ' item' : ' items');
+  var claimedCount = Object.keys(claims).length;
+  var coveredEl = document.getElementById('statCovered');
+  var openEl = document.getElementById('statOpen');
+  if(coveredEl) coveredEl.textContent = claimedCount;
+  if(openEl) openEl.textContent = 17 - claimedCount;
+  populateDishSelect();
+}
+function populateDishSelect(){
+  var sel = document.getElementById('dishSelect');
+  if(!sel) return;
+  var current = sel.value;
+  sel.innerHTML = '';
+  ITEMS.concat([EXTRA]).forEach(function(it){
+    var opt = document.createElement('option');
+    opt.value = String(it.n);
+    var claim = claims[it.n];
+    opt.textContent = it.n + '. ' + it.dish + ' — ' + it.serves + (claim ? ' (claimed by ' + claim.name + ')' : ' — Open');
+    opt.disabled = !!claim;
+    sel.appendChild(opt);
+  });
+  if(current && !claims[current]) sel.value = current;
+  updateCustomField();
+}
+function updateCustomField(){
+  var sel = document.getElementById('dishSelect');
+  var field = document.getElementById('customDishField');
+  if(!sel || !field) return;
+  field.style.display = sel.value === '17' ? 'block' : 'none';
+  var input = document.getElementById('dishInput');
+  if(input) input.required = sel.value === '17';
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+document.getElementById('searchInput').addEventListener('input', function(e){ searchTerm = e.target.value.trim().toLowerCase(); render(); });
+document.querySelectorAll('.filter').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    activeFilter = btn.getAttribute('data-filter');
+    render();
+  });
+});
+
+var toast = document.getElementById('toast');
+function showToast(msg){ toast.textContent = msg; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');}, 2600); }
+
+document.getElementById('dishSelect').addEventListener('change', updateCustomField);
+
+document.getElementById('claimForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('nameInput').value.trim();
+  var n = parseInt(document.getElementById('dishSelect').value, 10);
+  if(!name || !n){ showToast('Please add your name and pick a dish'); return; }
+  if(claims[n]){ showToast('That dish was just claimed on this screen — pick another'); return; }
+  var dish, serves;
+  if(n===17){
+    dish = document.getElementById('dishInput').value.trim();
+    serves = document.getElementById('servesInput').value;
+    if(!dish){ showToast('Please say what you will bring for the extra slot'); return; }
+  } else {
+    var item = null;
+    ITEMS.forEach(function(it){ if(it.n===n) item = it; });
+    dish = item.dish;
+    serves = item.serves;
+  }
+  claims[n] = {name:name, dish:dish, serves:serves};
+  lastClaimedN = n;
+  var msg = 'Christmas Eve YJS Get-Together — Potluck 2026 — Dish Claimed\n\n' + dish + ' — ' + serves + ' — ' + name + '\n\nThu, Dec 24, 2026 at 5 PM\n17704 Radcliffe Ct, Tinley Park, 60487\nResidence of Ajie and Jibu Mammarapallil\nBring Potluck • White Elephant Game • Bring Fam';
+  document.getElementById('claimText').textContent = msg;
+  document.getElementById('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  document.getElementById('claimedBox').classList.add('show');
+  render();
+  document.getElementById('claimedBox').scrollIntoView({behavior:'smooth', block:'nearest'});
+  showToast('Dish claimed — copy the message to confirm in the group');
+});
+
+document.getElementById('clearBtn').addEventListener('click', function(){
+  document.getElementById('nameInput').value='';
+  document.getElementById('dishInput').value='';
+});
+document.getElementById('undoBtn').addEventListener('click', function(){
+  if(lastClaimedN !== null) delete claims[lastClaimedN];
+  lastClaimedN = null;
+  document.getElementById('claimedBox').classList.remove('show');
+  render();
+  showToast('Claim removed on this screen');
+});
+document.getElementById('copyBtn').addEventListener('click', function(){
+  var text = document.getElementById('claimText').textContent;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ showToast('Copied — paste it in the YJS group chat'); }, function(){ fallbackCopy(text); });
+  } else { fallbackCopy(text); }
+});
+function fallbackCopy(text){
+  var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); showToast('Copied — paste it in the YJS group chat'); }catch(e){ showToast('Select the message text to copy it'); }
+  document.body.removeChild(ta);
+}
+
+render();
+</script>
+</body>
+</html>
