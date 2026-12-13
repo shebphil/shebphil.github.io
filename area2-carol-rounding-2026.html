@@ -45,6 +45,9 @@
   .handle { flex: 0 0 34px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #c9b98a; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
   footer { text-align: center; padding: 26px 20px 6px; color: #78716c; font-size: 14px; line-height: 1.6; }
   footer .merry { font-family: Georgia, serif; font-size: 19px; color: #b91c1c; font-weight: 700; }
+  .travel { display: none; margin-top: 6px; font-size: 14px; font-weight: 700; color: #1d4ed8;
+            background: #dbeafe; border: 1px solid #93c5fd; border-radius: 999px; padding: 4px 10px; width: fit-content; }
+  .card.next { border: 2px solid #2563eb; box-shadow: 0 2px 10px rgba(37,99,235,.25); }
 </style>
 </head>
 <body>
@@ -180,15 +183,58 @@ function fmtTime(ts) {
   return h + ":" + (m < 10 ? "0" : "") + m + " " + ap;
 }
 
+
+var COORDS = {
+  h1: [41.754, -88.17921], h2: [41.662709, -87.94427], h3: [41.767476, -87.968024],
+  h4: [41.737143, -88.029127], h5: [41.694698, -88.176417], h6: [41.730542, -88.199855],
+  h7: [41.774856, -88.258288], h8: [41.751626, -88.188184], h9: [41.753182, -88.175059],
+  h10: [41.75242, -88.1792]
+};
+var routeCache = {};
+function lastCompletedId() {
+  var best = null, bestTs = 0;
+  Object.keys(state.done).forEach(function (id) {
+    if (state.done[id] > bestTs) { bestTs = state.done[id]; best = id; }
+  });
+  return best;
+}
+function nextHouseId() {
+  var from = lastCompletedId();
+  if (!from) return null;
+  var idx = state.order.indexOf(from);
+  for (var i = idx + 1; i < state.order.length; i++) {
+    if (!state.done[state.order[i]]) return state.order[i];
+  }
+  for (var j = 0; j < state.order.length; j++) {
+    if (!state.done[state.order[j]]) return state.order[j];
+  }
+  return null;
+}
+function fetchDrive(fromId, toId) {
+  var key = fromId + ">" + toId;
+  if (routeCache[key] !== undefined) return;
+  routeCache[key] = null;
+  var a = COORDS[fromId], b = COORDS[toId];
+  if (!a || !b) { routeCache[key] = -1; return; }
+  var url = "https://router.project-osrm.org/route/v1/driving/" +
+    a[1] + "," + a[0] + ";" + b[1] + "," + b[0] + "?overview=false";
+  fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+    routeCache[key] = (d.routes && d.routes[0]) ? d.routes[0].duration : -1;
+    if (!dragging) render();
+  }).catch(function () { routeCache[key] = -1; });
+}
+
 var listEl = document.getElementById("list");
 
 function render() {
+  var fromId = lastCompletedId();
+  var nextId = nextHouseId();
   listEl.innerHTML = "";
   state.order.forEach(function (id, i) {
     var h = byId(id);
     var doneTs = state.done[id];
     var card = document.createElement("div");
-    card.className = "card" + (doneTs ? " done" : "");
+    card.className = "card" + (doneTs ? " done" : "") + (id === nextId ? " next" : "");
     card.setAttribute("data-id", id);
     card.innerHTML =
       '<div class="badge">' + (doneTs ? "✓" : (i + 1)) + '</div>' +
@@ -196,6 +242,7 @@ function render() {
         '<div class="name"></div>' +
         '<a class="addr" target="_blank" rel="noopener"></a>' +
         '<div class="done-time"></div>' +
+        '<div class="travel"></div>' +
         '<div class="actions">' +
           '<a class="btn btn-nav" target="_blank" rel="noopener">Navigate</a>' +
           (OWNER ? '<button type="button" class="btn btn-done"></button>' : '') +
@@ -208,6 +255,21 @@ function render() {
     addrEl.href = navUrl(h.addr);
     card.querySelector(".btn-nav").href = navUrl(h.addr);
     if (doneTs) card.querySelector(".done-time").textContent = "✅ Completed at " + fmtTime(doneTs);
+    if (id === nextId && fromId) {
+      var tEl = card.querySelector(".travel");
+      tEl.style.display = "block";
+      var key = fromId + ">" + id;
+      var dur = routeCache[key];
+      if (dur === undefined) { fetchDrive(fromId, id); dur = null; }
+      if (dur === null) {
+        tEl.textContent = "🚗 Calculating drive time…";
+      } else if (dur > 0) {
+        var mins = Math.max(1, Math.round(dur / 60));
+        tEl.textContent = "🚗 ~" + mins + " min drive · ETA " + fmtTime(Date.now() + dur * 1000);
+      } else {
+        tEl.style.display = "none";
+      }
+    }
     if (OWNER) {
       var btn = card.querySelector(".btn-done");
       btn.textContent = doneTs ? "Undo" : "Mark completed";
@@ -325,6 +387,7 @@ function attachDrag(card) {
 render();
 fetchState();
 setInterval(fetchState, 10000);
+setInterval(function () { if (!dragging && nextHouseId()) render(); }, 60000);
 </script>
 </body>
 </html>
