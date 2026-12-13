@@ -265,7 +265,7 @@ function render() {
         tEl.textContent = "🚗 Calculating drive time…";
       } else if (dur > 0) {
         var mins = Math.max(1, Math.round(dur / 60));
-        tEl.textContent = "🚗 ~" + mins + " min drive · ETA " + fmtTime(Date.now() + dur * 1000);
+        tEl.textContent = "🚗 ~" + mins + " min drive · ETA " + fmtTime(state.done[fromId] + dur * 1000);
       } else {
         tEl.style.display = "none";
       }
