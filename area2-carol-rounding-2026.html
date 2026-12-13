@@ -62,7 +62,7 @@
   <span id="progressText"></span>
   <button id="resetBtn" type="button">Reset order &amp; status</button>
 </div>
-<div class="hint">Drag the ≡ handle to reorder houses. Tap “Mark completed” at each house — the time is saved on this phone.</div>
+<div class="hint" id="hint">Drag the ≡ handle to reorder houses. Tap “Mark completed” at each house — everyone sees your updates live.</div>
 
 <div class="list" id="list"></div>
 
@@ -84,25 +84,64 @@ var HOUSES = [
   { id: "h9",  name: "Sansom & Jessy John", addr: "924 Mortonsberry Dr, Naperville, IL 60540" },
   { id: "h10", name: "Shaji & Wincy Thomas", addr: "1504 N Saranell Ave, Naperville, IL 60540" }
 ];
+var OWNER_CODE = "dlpiysk3";
+var OWNER = new URLSearchParams(location.search).get("owner") === OWNER_CODE;
+var STATE_URL = "https://script.google.com/macros/s/AKfycbxASGEuSlSi-O8vAI_mX-SYE1jTdxQSL0W9JzvGAvHN_OP6yJe9kgmyRDC_4wkNliiYMA/exec";
 var KEY = "area2-carol-2026-state";
-var state = load();
+var dragging = false;
+var lastServerJson = "";
 
-function load() {
-  try {
-    var s = JSON.parse(localStorage.getItem(KEY));
-    if (s && s.order && s.done) {
-      // keep only known ids, append any missing
-      var ids = HOUSES.map(function (h) { return h.id; });
-      s.order = s.order.filter(function (id) { return ids.indexOf(id) >= 0; });
-      ids.forEach(function (id) { if (s.order.indexOf(id) < 0) s.order.push(id); });
-      return s;
-    }
-  } catch (e) {}
+function defaultState() {
   return { order: HOUSES.map(function (h) { return h.id; }), done: {} };
 }
-function save() {
+function cleanState(s) {
+  if (!s || !Array.isArray(s.order) || typeof s.done !== "object" || !s.done) return null;
+  var ids = HOUSES.map(function (h) { return h.id; });
+  var order = s.order.filter(function (id) { return ids.indexOf(id) >= 0; });
+  ids.forEach(function (id) { if (order.indexOf(id) < 0) order.push(id); });
+  var done = {};
+  Object.keys(s.done).forEach(function (id) {
+    if (ids.indexOf(id) >= 0 && typeof s.done[id] === "number") done[id] = s.done[id];
+  });
+  return { order: order, done: done };
+}
+var state = defaultState();
+try {
+  var cached = cleanState(JSON.parse(localStorage.getItem(KEY)));
+  if (cached) state = cached;
+} catch (e) {}
+
+function saveLocal() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
 }
+function pushState() {
+  if (!OWNER) return;
+  lastServerJson = JSON.stringify(state);
+  fetch(STATE_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ code: OWNER_CODE, state: state })
+  }).catch(function () {});
+}
+function save() { saveLocal(); pushState(); }
+
+function fetchState() {
+  fetch(STATE_URL + "?t=" + Date.now())
+    .then(function (r) { return r.json(); })
+    .then(function (s) {
+      var clean = cleanState(s);
+      if (!clean) return;
+      var j = JSON.stringify(clean);
+      if (j === lastServerJson || j === JSON.stringify(state)) { lastServerJson = j; return; }
+      if (dragging) return;
+      state = clean;
+      lastServerJson = j;
+      saveLocal();
+      render();
+    })
+    .catch(function () {});
+}
+
 function byId(id) { return HOUSES.filter(function (h) { return h.id === id; })[0]; }
 function navUrl(addr) { return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(addr); }
 function fmtTime(ts) {
@@ -131,24 +170,26 @@ function render() {
         '<div class="done-time"></div>' +
         '<div class="actions">' +
           '<a class="btn btn-nav" target="_blank" rel="noopener">Navigate</a>' +
-          '<button type="button" class="btn btn-done"></button>' +
+          (OWNER ? '<button type="button" class="btn btn-done"></button>' : '') +
         '</div>' +
       '</div>' +
-      '<div class="handle" title="Drag to reorder">≡</div>';
+      (OWNER ? '<div class="handle" title="Drag to reorder">≡</div>' : '');
     card.querySelector(".name").textContent = h.name;
     var addrEl = card.querySelector(".addr");
     addrEl.textContent = "📍 " + h.addr;
     addrEl.href = navUrl(h.addr);
     card.querySelector(".btn-nav").href = navUrl(h.addr);
     if (doneTs) card.querySelector(".done-time").textContent = "✅ Completed at " + fmtTime(doneTs);
-    var btn = card.querySelector(".btn-done");
-    btn.textContent = doneTs ? "Undo" : "Mark completed";
-    btn.addEventListener("click", function () {
-      if (state.done[id]) { delete state.done[id]; }
-      else { state.done[id] = Date.now(); }
-      save(); render();
-    });
-    attachDrag(card);
+    if (OWNER) {
+      var btn = card.querySelector(".btn-done");
+      btn.textContent = doneTs ? "Undo" : "Mark completed";
+      btn.addEventListener("click", function () {
+        if (state.done[id]) { delete state.done[id]; }
+        else { state.done[id] = Date.now(); }
+        save(); render();
+      });
+      attachDrag(card);
+    }
     listEl.appendChild(card);
   });
   updateRoute();
@@ -177,21 +218,28 @@ function updateRoute() {
   var mid = addrs.slice(1, -1);
   if (mid.length) url += "&waypoints=" + mid.map(encodeURIComponent).join("|");
   btn.href = url;
-  sub.textContent = remaining.length + " houses left, in your current order";
+  sub.textContent = remaining.length + " houses left, in the current order";
 }
 
-document.getElementById("resetBtn").addEventListener("click", function () {
-  if (confirm("Reset the order and clear all completed marks?")) {
-    state = { order: HOUSES.map(function (h) { return h.id; }), done: {} };
-    save(); render();
-  }
-});
+if (OWNER) {
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    if (confirm("Reset the order and clear all completed marks for everyone?")) {
+      state = defaultState();
+      save(); render();
+    }
+  });
+} else {
+  document.getElementById("resetBtn").style.display = "none";
+  document.getElementById("hint").textContent =
+    "Live updates — houses turn green as the caroling team completes them. Tap Navigate for directions.";
+}
 
-/* Drag to reorder (touch + mouse) via the ≡ handle */
+/* Drag to reorder (owner only, touch + mouse) via the ≡ handle */
 function attachDrag(card) {
   var handle = card.querySelector(".handle");
   handle.addEventListener("pointerdown", function (e) {
     e.preventDefault();
+    dragging = true;
     var startY = e.clientY;
     var rect = card.getBoundingClientRect();
     var placeholder = document.createElement("div");
@@ -237,6 +285,7 @@ function attachDrag(card) {
       state.order = Array.prototype.slice.call(listEl.children).map(function (c) {
         return c.getAttribute("data-id");
       });
+      dragging = false;
       save(); render();
     }
     handle.addEventListener("pointermove", onMove);
@@ -246,6 +295,8 @@ function attachDrag(card) {
 }
 
 render();
+fetchState();
+setInterval(fetchState, 10000);
 </script>
 </body>
 </html>
