@@ -48,6 +48,10 @@
   .travel { display: none; margin-top: 6px; font-size: 14px; font-weight: 700; color: #1d4ed8;
             background: #dbeafe; border: 1px solid #93c5fd; border-radius: 999px; padding: 4px 10px; width: fit-content; }
   .card.next { border: 2px solid #2563eb; box-shadow: 0 2px 10px rgba(37,99,235,.25); }
+  .connector { display: flex; align-items: center; gap: 10px; margin: -2px 6px; }
+  .connector .dline { flex: 1; border-top: 3px dotted #b91c1c; opacity: .45; }
+  .connector .ctime { font-size: 13px; font-weight: 700; color: #991b1b; background: #fef2f2;
+                      border: 1px solid #fecaca; border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -281,6 +285,21 @@ function render() {
       attachDrag(card);
     }
     listEl.appendChild(card);
+    if (i < state.order.length - 1) {
+      var nextId2 = state.order[i + 1];
+      var conn = document.createElement("div");
+      conn.className = "connector";
+      var key2 = id + ">" + nextId2;
+      var dur2 = routeCache[key2];
+      if (dur2 === undefined) { fetchDrive(id, nextId2); dur2 = null; }
+      var label = dur2 === null ? "🚗 …" :
+                  dur2 > 0 ? "🚗 ~" + Math.max(1, Math.round(dur2 / 60)) + " min" : "";
+      conn.innerHTML = '<div class="dline"></div>' +
+        (label ? '<div class="ctime"></div>' : '') +
+        '<div class="dline"></div>';
+      if (label) conn.querySelector(".ctime").textContent = label;
+      listEl.appendChild(conn);
+    }
   });
   updateRoute();
 }
