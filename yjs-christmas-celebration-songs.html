@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>YJS Christmas Celebration Songs</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f2e4;
+        --paper: #fffdf6;
+        --ink: #26301f;
+        --muted: #6d7261;
+        --evergreen: #14342a;
+        --evergreen-2: #1b4638;
+        --gold: #a97e2f;
+        --gold-bright: #c9a44c;
+        --line: #e3d9bf;
+        --card-shadow: 0 1px 2px rgba(38, 48, 31, .06), 0 8px 24px rgba(38, 48, 31, .07);
+        --lyric-size: 1.35rem;
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1812;
+          --paper: #15241b;
+          --ink: #ece4cd;
+          --muted: #a8ad97;
+          --evergreen: #0a241c;
+          --evergreen-2: #123528;
+          --gold: #d3af5e;
+          --gold-bright: #e2c47c;
+          --line: #2b3d2f;
+          --card-shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-text-size-adjust: 100%;
+      }
+      a { color: inherit; }
+      button { font: inherit; cursor: pointer; min-height: 2.75rem; }
+      :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; border-radius: 6px; }
+
+      .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.1rem 3rem; }
+
+      /* ---------- Home header ---------- */
+      .hero {
+        background: radial-gradient(120% 160% at 50% -20%, var(--evergreen-2), var(--evergreen) 62%);
+        color: #f3ecd7;
+        text-align: center;
+        padding: 2.6rem 1.25rem 2.3rem;
+        border-bottom: 3px solid var(--gold-bright);
+      }
+      .hero .star { display: block; margin: 0 auto .9rem; }
+      .hero .church {
+        margin: 0 0 .55rem;
+        font-size: .82rem; font-weight: 600;
+        letter-spacing: .14em; text-transform: uppercase;
+        color: var(--gold-bright);
+      }
+      .hero h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: clamp(2rem, 8vw, 3.1rem);
+        line-height: 1.12;
+        text-wrap: balance;
+      }
+      .hero .when {
+        margin: 1rem 0 0;
+        font-size: 1.02rem; line-height: 1.55;
+        color: #ddd3b4;
+      }
+      .hero .when strong { color: #f3ecd7; font-weight: 600; }
+
+      .pick {
+        margin: 1.9rem 0 1rem;
+        text-align: center;
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 1.12rem;
+        color: var(--muted);
+      }
+
+      /* ---------- Song list ---------- */
+      .song-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }
+      .song-card {
+        display: flex; align-items: center; gap: 1rem;
+        min-height: 5.25rem;
+        padding: 1rem 1.15rem;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--card-shadow);
+        text-decoration: none;
+        transition: border-color .15s ease, transform .15s ease;
+      }
+      .song-card:hover, .song-card:active { border-color: var(--gold); }
+      .song-card:active { transform: scale(.99); }
+      .song-num {
+        flex: none;
+        width: 2.6rem; height: 2.6rem;
+        display: grid; place-items: center;
+        border: 1.5px solid var(--gold);
+        border-radius: 50%;
+        font-family: var(--serif);
+        font-size: 1.2rem; font-weight: 600;
+        color: var(--gold);
+      }
+      .song-meta { flex: 1; min-width: 0; }
+      .song-title {
+        display: block;
+        font-family: var(--serif);
+        font-size: 1.32rem; font-weight: 600; line-height: 1.25;
+      }
+      .song-first {
+        display: block; margin-top: .2rem;
+        font-family: var(--serif); font-style: italic;
+        font-size: .98rem; color: var(--muted);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .song-chev { flex: none; color: var(--gold); font-size: 1.5rem; line-height: 1; }
+
+      .home-foot {
+        margin-top: 2.2rem; text-align: center;
+        font-family: var(--serif); font-style: italic;
+        font-size: 1.05rem; color: var(--muted); line-height: 1.6;
+      }
+
+      /* ---------- Song pages ---------- */
+      .view { display: none; }
+      .view.active { display: block; }
+
+      .toolbar {
+        position: sticky; top: 0; z-index: 10;
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .toolbar-inner {
+        max-width: 46rem; margin: 0 auto;
+        padding: .55rem 1.1rem;
+        display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+      }
+      .back-link {
+        display: inline-flex; align-items: center; gap: .4rem;
+        min-height: 2.75rem; padding: .4rem .85rem .4rem .6rem;
+        border: 1px solid var(--line); border-radius: 999px;
+        background: var(--paper);
+        font-size: .98rem; font-weight: 600;
+        text-decoration: none;
+      }
+      .back-link:active { border-color: var(--gold); }
+      .size-controls { display: inline-flex; align-items: center; gap: .45rem; }
+      .size-controls .size-label { font-size: .85rem; color: var(--muted); margin-right: .1rem; }
+      .size-btn {
+        min-width: 2.75rem; min-height: 2.75rem;
+        padding: .35rem .6rem;
+        border: 1px solid var(--line); border-radius: 999px;
+        background: var(--paper); color: var(--ink);
+        font-family: var(--serif); font-weight: 600;
+      }
+      .size-btn.small { font-size: .95rem; }
+      .size-btn.large { font-size: 1.2rem; }
+      .size-btn:disabled { opacity: .35; cursor: default; }
+      .size-btn:not(:disabled):active { border-color: var(--gold); }
+
+      .song-head { text-align: center; padding: 2.1rem 0 .4rem; }
+      .song-head .of {
+        margin: 0 0 .5rem;
+        font-size: .8rem; font-weight: 600;
+        letter-spacing: .14em; text-transform: uppercase;
+        color: var(--gold);
+      }
+      .song-head h2 {
+        margin: 0;
+        font-family: var(--serif); font-weight: 600;
+        font-size: clamp(1.9rem, 7vw, 2.7rem);
+        line-height: 1.15; text-wrap: balance;
+      }
+      .song-head h2:focus { outline: none; }
+      .song-head .credit {
+        margin: .6rem 0 0;
+        font-family: var(--serif); font-style: italic;
+        font-size: 1.02rem; color: var(--muted);
+      }
+      .rule {
+        display: flex; align-items: center; gap: .8rem;
+        max-width: 15rem; margin: 1.4rem auto 0;
+        color: var(--gold);
+      }
+      .rule::before, .rule::after {
+        content: ""; flex: 1; height: 1px; background: var(--line);
+      }
+      .rule span { font-size: .8rem; }
+
+      .lyrics { text-align: center; padding-top: .6rem; }
+      .verse { margin: 1.9rem 0 0; }
+      .verse-num {
+        display: block; margin-bottom: .45rem;
+        font-family: var(--sans);
+        font-size: .8rem; font-weight: 700;
+        letter-spacing: .18em;
+        color: var(--gold);
+      }
+      .verse p, .refrain p {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: var(--lyric-size);
+        line-height: 1.62;
+      }
+      .refrain { margin-top: 1.15rem; }
+      .refrain .refrain-label {
+        display: block; margin-bottom: .35rem;
+        font-family: var(--sans);
+        font-size: .72rem; font-weight: 700;
+        letter-spacing: .2em; text-transform: uppercase;
+        color: var(--muted);
+      }
+      .refrain p { font-style: italic; }
+
+      .source {
+        margin-top: 2.6rem; text-align: center;
+        font-size: .88rem; color: var(--muted);
+      }
+      .source a {
+        color: var(--gold); font-weight: 600;
+        display: inline-block; padding: .45rem .3rem;
+      }
+
+      .prev-next {
+        margin-top: 1.6rem;
+        display: grid; grid-template-columns: 1fr 1fr; gap: .85rem;
+      }
+      .prev-next a {
+        display: block; min-height: 4.5rem;
+        padding: .85rem 1rem;
+        background: var(--paper);
+        border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--card-shadow);
+        text-decoration: none;
+      }
+      .prev-next a:active { border-color: var(--gold); }
+      .prev-next .pn-label {
+        display: block;
+        font-size: .78rem; font-weight: 700;
+        letter-spacing: .12em; text-transform: uppercase;
+        color: var(--gold);
+      }
+      .prev-next .pn-title {
+        display: block; margin-top: .3rem;
+        font-family: var(--serif); font-weight: 600;
+        font-size: 1.08rem; line-height: 1.3;
+      }
+      .prev-next .next { text-align: right; }
+      .prev-next .spacer { visibility: hidden; }
+
+      @media (max-width: 26rem) {
+        .size-controls .size-label { display: none; }
+        .song-title { font-size: 1.2rem; }
+      }
+
+      /* ---------- Print: every song, in order ---------- */
+      @media print {
+        :root {
+          --bg: #fff; --paper: #fff; --ink: #1c2416; --muted: #555;
+          --line: #ccc; --gold: #7a5c1e; --lyric-size: 1.15rem;
+        }
+        body { background: #fff; padding-bottom: 0; }
+        .toolbar, .prev-next, .pick, .song-list, .home-foot { display: none !important; }
+        .hero {
+          background: #fff; color: #1c2416;
+          border-bottom: 2px solid #7a5c1e;
+          padding: 0 0 1rem;
+        }
+        .hero .church, .hero .when, .hero .when strong { color: #1c2416; }
+        .hero .star path { fill: #7a5c1e; }
+        .view { display: block !important; }
+        .song-page { break-before: page; }
+        .verse, .refrain { break-inside: avoid; }
+        .song-card, .prev-next a { box-shadow: none; }
+        a { text-decoration: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= HOME ================= -->
+    <section class="view" id="home" aria-label="YJS Christmas Celebration songs">
+      <header class="hero">
+        <svg class="star" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#c9a44c" d="M12 0l2.2 8.1L22 6l-6 5.2L21.5 18l-7.3-2.6L12 23l-2.2-7.6L2.5 18 8 11.2 2 6l7.8 2.1z"/>
+        </svg>
+        <p class="church">St Thomas Mar Thoma Church &middot; YJS</p>
+        <h1>YJS Christmas Celebration</h1>
+        <p class="when"><strong>Thursday, December 24, 2026 &middot; 5:00 PM</strong><br />Tinley Park</p>
+      </header>
+
+      <div class="wrap">
+        <p class="pick">Tap a song to open the lyrics</p>
+        <ol class="song-list">
+          <li>
+            <a class="song-card" href="#song-1">
+              <span class="song-num" aria-hidden="true">1</span>
+              <span class="song-meta">
+                <span class="song-title">Hark! The Herald Angels Sing</span>
+                <span class="song-first">&ldquo;Glory to the newborn King!&rdquo;</span>
+              </span>
+              <span class="song-chev" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+          <li>
+            <a class="song-card" href="#song-2">
+              <span class="song-num" aria-hidden="true">2</span>
+              <span class="song-meta">
+                <span class="song-title">Joy to the World</span>
+                <span class="song-first">Joy to the world! the Lord is come</span>
+              </span>
+              <span class="song-chev" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+          <li>
+            <a class="song-card" href="#song-3">
+              <span class="song-num" aria-hidden="true">3</span>
+              <span class="song-meta">
+                <span class="song-title">The First Noel</span>
+                <span class="song-first">Born is the King of Israel</span>
+              </span>
+              <span class="song-chev" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+          <li>
+            <a class="song-card" href="#song-4">
+              <span class="song-num" aria-hidden="true">4</span>
+              <span class="song-meta">
+                <span class="song-title">Away in a Manger</span>
+                <span class="song-first">Away in a manger, no crib for a bed</span>
+              </span>
+              <span class="song-chev" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+          <li>
+            <a class="song-card" href="#song-5">
+              <span class="song-num" aria-hidden="true">5</span>
+              <span class="song-meta">
+                <span class="song-title">God Rest Ye Merry, Gentlemen</span>
+                <span class="song-first">O tidings of comfort and joy</span>
+              </span>
+              <span class="song-chev" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+        </ol>
+        <p class="home-foot">Merry Christmas!<br />Use A&minus; / A+ on a song page to make the words bigger.</p>
+      </div>
+    </section>
+
+    <!-- ================= SONG 1 ================= -->
+    <section class="view song-page" id="song-1" aria-label="Hark! The Herald Angels Sing">
+      <div class="toolbar">
+        <div class="toolbar-inner">
+          <a class="back-link" href="#home"><span aria-hidden="true">&lsaquo;</span> All songs</a>
+          <div class="size-controls">
+            <span class="size-label" aria-hidden="true">Text size</span>
+            <button type="button" class="size-btn small" data-size="-1" aria-label="Make lyrics smaller">A&minus;</button>
+            <button type="button" class="size-btn large" data-size="1" aria-label="Make lyrics bigger">A+</button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="song-head">
+          <p class="of">Song 1 of 5</p>
+          <h2 tabindex="-1">Hark! The Herald Angels Sing</h2>
+          <p class="credit">Words by Charles Wesley</p>
+          <div class="rule" aria-hidden="true"><span>&#10022;</span></div>
+        </div>
+        <div class="lyrics">
+          <div class="verse">
+            <span class="verse-num">1</span>
+            <p>Hark! the herald angels sing,<br />
+            &ldquo;Glory to the newborn King!<br />
+            Peace on earth, and mercy mild,<br />
+            God and sinners reconciled!&rdquo;<br />
+            Joyful, all ye nations rise,<br />
+            Join the triumph of the skies;<br />
+            With th&rsquo; angelic host proclaim,<br />
+            &ldquo;Christ is born in Bethlehem!&rdquo;</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>Hark! the herald angels sing,<br />
+              &ldquo;Glory to the newborn King!&rdquo;</p>
+            </div>
+          </div>
+          <div class="verse">
+            <span class="verse-num">2</span>
+            <p>Christ, by highest Heav&rsquo;n adored,<br />
+            Christ, the everlasting Lord,<br />
+            Late in time behold Him come,<br />
+            Offspring of the Virgin&rsquo;s womb.<br />
+            Veiled in flesh the Godhead see,<br />
+            Hail th&rsquo; incarnate Deity,<br />
+            Pleased as man with men to dwell,<br />
+            Jesus, our Emmanuel.</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>Hark! the herald angels sing,<br />
+              &ldquo;Glory to the newborn King!&rdquo;</p>
+            </div>
+          </div>
+          <div class="verse">
+            <span class="verse-num">3</span>
+            <p>Hail the Heav&rsquo;n-born Prince of Peace!<br />
+            Hail the Son of Righteousness!<br />
+            Light and life to all He brings,<br />
+            Ris&rsquo;n with healing in His wings.<br />
+            Mild He lays His glory by,<br />
+            Born that man no more may die,<br />
+            Born to raise the sons of earth,<br />
+            Born to give them second birth.</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>Hark! the herald angels sing,<br />
+              &ldquo;Glory to the newborn King!&rdquo;</p>
+            </div>
+          </div>
+        </div>
+        <p class="source">Lyrics source: <a href="https://hymnary.org/text/hark_the_herald_angels_sing_glory_to" target="_blank" rel="noopener">Hymnary.org</a></p>
+        <nav class="prev-next" aria-label="More songs">
+          <span class="spacer" aria-hidden="true"></span>
+          <a class="next" href="#song-2">
+            <span class="pn-label">Next song &rsaquo;</span>
+            <span class="pn-title">Joy to the World</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ================= SONG 2 ================= -->
+    <section class="view song-page" id="song-2" aria-label="Joy to the World">
+      <div class="toolbar">
+        <div class="toolbar-inner">
+          <a class="back-link" href="#home"><span aria-hidden="true">&lsaquo;</span> All songs</a>
+          <div class="size-controls">
+            <span class="size-label" aria-hidden="true">Text size</span>
+            <button type="button" class="size-btn small" data-size="-1" aria-label="Make lyrics smaller">A&minus;</button>
+            <button type="button" class="size-btn large" data-size="1" aria-label="Make lyrics bigger">A+</button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="song-head">
+          <p class="of">Song 2 of 5</p>
+          <h2 tabindex="-1">Joy to the World</h2>
+          <p class="credit">Words by Isaac Watts</p>
+          <div class="rule" aria-hidden="true"><span>&#10022;</span></div>
+        </div>
+        <div class="lyrics">
+          <div class="verse">
+            <span class="verse-num">1</span>
+            <p>Joy to the world! the Lord is come;<br />
+            Let earth receive her King;<br />
+            Let every heart prepare Him room,<br />
+            And Heaven and nature sing,<br />
+            And Heaven and nature sing,<br />
+            And Heaven, and Heaven, and nature sing.</p>
+          </div>
+          <div class="verse">
+            <span class="verse-num">2</span>
+            <p>Joy to the earth! the Saviour reigns;<br />
+            Let men their songs employ;<br />
+            While fields and floods, rocks, hills and plains<br />
+            Repeat the sounding joy,<br />
+            Repeat the sounding joy,<br />
+            Repeat, repeat, the sounding joy.</p>
+          </div>
+          <div class="verse">
+            <span class="verse-num">3</span>
+            <p>No more let sins and sorrows grow,<br />
+            Nor thorns infest the ground;<br />
+            He comes to make His blessings flow<br />
+            Far as the curse is found,<br />
+            Far as the curse is found,<br />
+            Far as, far as, the curse is found.</p>
+          </div>
+          <div class="verse">
+            <span class="verse-num">4</span>
+            <p>He rules the world with truth and grace,<br />
+            And makes the nations prove<br />
+            The glories of His righteousness,<br />
+            And wonders of His love,<br />
+            And wonders of His love,<br />
+            And wonders, wonders, of His love.</p>
+          </div>
+        </div>
+        <p class="source">Lyrics source: <a href="https://hymnary.org/text/joy_to_the_world_the_lord_is_come" target="_blank" rel="noopener">Hymnary.org</a></p>
+        <nav class="prev-next" aria-label="More songs">
+          <a class="prev" href="#song-1">
+            <span class="pn-label">&lsaquo; Previous song</span>
+            <span class="pn-title">Hark! The Herald Angels Sing</span>
+          </a>
+          <a class="next" href="#song-3">
+            <span class="pn-label">Next song &rsaquo;</span>
+            <span class="pn-title">The First Noel</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ================= SONG 3 ================= -->
+    <section class="view song-page" id="song-3" aria-label="The First Noel">
+      <div class="toolbar">
+        <div class="toolbar-inner">
+          <a class="back-link" href="#home"><span aria-hidden="true">&lsaquo;</span> All songs</a>
+          <div class="size-controls">
+            <span class="size-label" aria-hidden="true">Text size</span>
+            <button type="button" class="size-btn small" data-size="-1" aria-label="Make lyrics smaller">A&minus;</button>
+            <button type="button" class="size-btn large" data-size="1" aria-label="Make lyrics bigger">A+</button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="song-head">
+          <p class="of">Song 3 of 5</p>
+          <h2 tabindex="-1">The First Noel</h2>
+          <p class="credit">Traditional carol</p>
+          <div class="rule" aria-hidden="true"><span>&#10022;</span></div>
+        </div>
+        <div class="lyrics">
+          <div class="verse">
+            <span class="verse-num">1</span>
+            <p>The first Noel the angels did say<br />
+            Was to certain poor shepherds in fields as they lay;<br />
+            In fields where they lay keeping their sheep,<br />
+            On a cold winter&rsquo;s night that was so deep.</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>Noel, Noel, Noel, Noel,<br />
+              Born is the King of Israel.</p>
+            </div>
+          </div>
+          <div class="verse">
+            <span class="verse-num">2</span>
+            <p>They looked up and saw a star<br />
+            Shining in the east, beyond them far;<br />
+            And to the earth it gave great light,<br />
+            And so it continued both day and night.</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>Noel, Noel, Noel, Noel,<br />
+              Born is the King of Israel.</p>
+            </div>
+          </div>
+          <div class="verse">
+            <span class="verse-num">3</span>
+            <p>And by the light of that same star<br />
+            Three Wise Men came from country far;<br />
+            To seek for a King was their intent,<br />
+            And to follow the star wherever it went.</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>Noel, Noel, Noel, Noel,<br />
+              Born is the King of Israel.</p>
+            </div>
+          </div>
+          <div class="verse">
+            <span class="verse-num">4</span>
+            <p>This star drew nigh to the north-west,<br />
+            O&rsquo;er Bethlehem it took its rest;<br />
+            And there it did both stop and stay,<br />
+            Right over the place where Jesus lay.</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>Noel, Noel, Noel, Noel,<br />
+              Born is the King of Israel.</p>
+            </div>
+          </div>
+          <div class="verse">
+            <span class="verse-num">5</span>
+            <p>Then entered in those Wise Men three,<br />
+            Fell reverently upon their knee,<br />
+            And offered there in his presence<br />
+            Their gold and myrrh and frankincense.</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>Noel, Noel, Noel, Noel,<br />
+              Born is the King of Israel.</p>
+            </div>
+          </div>
+          <div class="verse">
+            <span class="verse-num">6</span>
+            <p>Then let us all with one accord<br />
+            Sing praises to our heavenly Lord,<br />
+            That hath made heaven and earth of naught,<br />
+            And with his blood mankind hath bought.</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>Noel, Noel, Noel, Noel,<br />
+              Born is the King of Israel.</p>
+            </div>
+          </div>
+        </div>
+        <p class="source">Lyrics source: <a href="https://lovetosing.com/products/the-first-noel" target="_blank" rel="noopener">Love to Sing</a></p>
+        <nav class="prev-next" aria-label="More songs">
+          <a class="prev" href="#song-2">
+            <span class="pn-label">&lsaquo; Previous song</span>
+            <span class="pn-title">Joy to the World</span>
+          </a>
+          <a class="next" href="#song-4">
+            <span class="pn-label">Next song &rsaquo;</span>
+            <span class="pn-title">Away in a Manger</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ================= SONG 4 ================= -->
+    <section class="view song-page" id="song-4" aria-label="Away in a Manger">
+      <div class="toolbar">
+        <div class="toolbar-inner">
+          <a class="back-link" href="#home"><span aria-hidden="true">&lsaquo;</span> All songs</a>
+          <div class="size-controls">
+            <span class="size-label" aria-hidden="true">Text size</span>
+            <button type="button" class="size-btn small" data-size="-1" aria-label="Make lyrics smaller">A&minus;</button>
+            <button type="button" class="size-btn large" data-size="1" aria-label="Make lyrics bigger">A+</button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="song-head">
+          <p class="of">Song 4 of 5</p>
+          <h2 tabindex="-1">Away in a Manger</h2>
+          <p class="credit">Traditional carol</p>
+          <div class="rule" aria-hidden="true"><span>&#10022;</span></div>
+        </div>
+        <div class="lyrics">
+          <div class="verse">
+            <span class="verse-num">1</span>
+            <p>Away in a manger, no crib for a bed,<br />
+            the little Lord Jesus laid down His sweet head;<br />
+            the stars in the heavens looked down where He lay,<br />
+            the little Lord Jesus asleep on the hay.</p>
+          </div>
+          <div class="verse">
+            <span class="verse-num">2</span>
+            <p>The cattle are lowing, the Baby awakes,<br />
+            but little Lord Jesus, no crying He makes.<br />
+            I love Thee, Lord Jesus, look down from the sky<br />
+            and stay by my side until morning is nigh.</p>
+          </div>
+          <div class="verse">
+            <span class="verse-num">3</span>
+            <p>Be near me, Lord Jesus; I ask Thee to stay<br />
+            close by me forever, and love me, I pray.<br />
+            Bless all the dear children in Thy tender care,<br />
+            and fit us for heaven, to live with Thee there.</p>
+          </div>
+        </div>
+        <p class="source">Lyrics source: <a href="https://hymnary.org/text/away_in_a_manger_no_crib_for_a_bed" target="_blank" rel="noopener">Hymnary.org</a></p>
+        <nav class="prev-next" aria-label="More songs">
+          <a class="prev" href="#song-3">
+            <span class="pn-label">&lsaquo; Previous song</span>
+            <span class="pn-title">The First Noel</span>
+          </a>
+          <a class="next" href="#song-5">
+            <span class="pn-label">Next song &rsaquo;</span>
+            <span class="pn-title">God Rest Ye Merry, Gentlemen</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ================= SONG 5 ================= -->
+    <section class="view song-page" id="song-5" aria-label="God Rest Ye Merry, Gentlemen">
+      <div class="toolbar">
+        <div class="toolbar-inner">
+          <a class="back-link" href="#home"><span aria-hidden="true">&lsaquo;</span> All songs</a>
+          <div class="size-controls">
+            <span class="size-label" aria-hidden="true">Text size</span>
+            <button type="button" class="size-btn small" data-size="-1" aria-label="Make lyrics smaller">A&minus;</button>
+            <button type="button" class="size-btn large" data-size="1" aria-label="Make lyrics bigger">A+</button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="song-head">
+          <p class="of">Song 5 of 5</p>
+          <h2 tabindex="-1">God Rest Ye Merry, Gentlemen</h2>
+          <p class="credit">Traditional carol</p>
+          <div class="rule" aria-hidden="true"><span>&#10022;</span></div>
+        </div>
+        <div class="lyrics">
+          <div class="verse">
+            <span class="verse-num">1</span>
+            <p>God rest you merry, gentlemen,<br />
+            let nothing you dismay,<br />
+            remember Christ our Savior<br />
+            was born on Christmas Day<br />
+            to save us all from Satan&rsquo;s pow&rsquo;r<br />
+            when we were gone astray.</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>O tidings of comfort and joy,<br />
+              comfort and joy;<br />
+              O tidings of comfort and joy.</p>
+            </div>
+          </div>
+          <div class="verse">
+            <span class="verse-num">2</span>
+            <p>From God our heav&rsquo;nly Father<br />
+            a blessed angel came<br />
+            and unto certain shepherds<br />
+            brought tidings of the same;<br />
+            how that in Bethlehem was born<br />
+            the Son of God by name.</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>O tidings of comfort and joy,<br />
+              comfort and joy;<br />
+              O tidings of comfort and joy.</p>
+            </div>
+          </div>
+          <div class="verse">
+            <span class="verse-num">3</span>
+            <p>&ldquo;Fear not,&rdquo; then said the angel,<br />
+            &ldquo;Let nothing you affright;<br />
+            this day is born a Savior<br />
+            of a pure virgin bright,<br />
+            to free all those who trust in Him<br />
+            from Satan&rsquo;s pow&rsquo;r and might.&rdquo;</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>O tidings of comfort and joy,<br />
+              comfort and joy;<br />
+              O tidings of comfort and joy.</p>
+            </div>
+          </div>
+          <div class="verse">
+            <span class="verse-num">4</span>
+            <p>The shepherds at those tidings<br />
+            rejoiced much in mind,<br />
+            and left their flocks afeeding,<br />
+            in tempest, storm, and wind,<br />
+            and went to Bethlehem straightway,<br />
+            this blessed Babe to find.</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>O tidings of comfort and joy,<br />
+              comfort and joy;<br />
+              O tidings of comfort and joy.</p>
+            </div>
+          </div>
+          <div class="verse">
+            <span class="verse-num">5</span>
+            <p>Now to the Lord sing praises<br />
+            all you within this place,<br />
+            and with true love and brotherhood<br />
+            each other now embrace;<br />
+            this holy tide of Christmas<br />
+            all other doth deface.</p>
+            <div class="refrain">
+              <span class="refrain-label">Refrain</span>
+              <p>O tidings of comfort and joy,<br />
+              comfort and joy;<br />
+              O tidings of comfort and joy.</p>
+            </div>
+          </div>
+        </div>
+        <p class="source">Lyrics source: <a href="https://hymnary.org/text/god_rest_ye_merry_gentlemen" target="_blank" rel="noopener">Hymnary.org</a></p>
+        <nav class="prev-next" aria-label="More songs">
+          <a class="prev" href="#song-4">
+            <span class="pn-label">&lsaquo; Previous song</span>
+            <span class="pn-title">Away in a Manger</span>
+          </a>
+          <a class="next" href="#home">
+            <span class="pn-label">Back to &rsaquo;</span>
+            <span class="pn-title">All songs</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        var views = document.querySelectorAll(".view");
+        var titles = {
+          "home": "YJS Christmas Celebration Songs",
+          "song-1": "Hark! The Herald Angels Sing — YJS Christmas Celebration",
+          "song-2": "Joy to the World — YJS Christmas Celebration",
+          "song-3": "The First Noel — YJS Christmas Celebration",
+          "song-4": "Away in a Manger — YJS Christmas Celebration",
+          "song-5": "God Rest Ye Merry, Gentlemen — YJS Christmas Celebration"
+        };
+
+        function route(moveFocus) {
+          var id = (location.hash || "#home").slice(1);
+          if (!titles[id]) id = "home";
+          views.forEach(function (v) {
+            v.classList.toggle("active", v.id === id);
+          });
+          document.title = titles[id];
+          window.scrollTo(0, 0);
+          if (moveFocus && id !== "home") {
+            var h = document.querySelector("#" + id + " h2");
+            if (h) h.focus({ preventScroll: true });
+          }
+        }
+        window.addEventListener("hashchange", function () { route(true); });
+        route(false);
+
+        // Lyrics text size (this session only)
+        var sizes = [1.05, 1.2, 1.35, 1.55, 1.8, 2.1];
+        var idx = 2;
+        var buttons = document.querySelectorAll(".size-btn");
+        function applySize() {
+          document.documentElement.style.setProperty("--lyric-size", sizes[idx] + "rem");
+          buttons.forEach(function (b) {
+            var dir = Number(b.getAttribute("data-size"));
+            b.disabled = (dir < 0 && idx === 0) || (dir > 0 && idx === sizes.length - 1);
+          });
+        }
+        buttons.forEach(function (b) {
+          b.addEventListener("click", function () {
+            idx = Math.min(sizes.length - 1, Math.max(0, idx + Number(b.getAttribute("data-size"))));
+            applySize();
+          });
+        });
+        applySize();
+      })();
+    </script>
+  </body>
+</html>
